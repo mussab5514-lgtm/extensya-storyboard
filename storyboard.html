@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extensya — Corporate Video Storyboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; background: #0d1117; color: #f1f5f9; }
+
+        /* ─── COVER ─── */
+        .cover {
+            background: linear-gradient(135deg, #080d1f 0%, #0c2d4a 45%, #0d3d55 100%);
+            padding: 0 48px 48px;
+            position: relative;
+            overflow: hidden;
+        }
+        .cover::after {
+            content: 'STORYBOARD';
+            position: absolute;
+            font-family: 'Oswald', sans-serif;
+            font-size: 200px;
+            font-weight: 900;
+            color: rgba(255,255,255,0.025);
+            top: -20px;
+            right: -30px;
+            letter-spacing: -8px;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* Film strip bar */
+        .filmstrip {
+            display: flex;
+            gap: 12px;
+            padding: 10px 0;
+            background: rgba(0,0,0,0.5);
+            margin: 0 -48px 40px;
+            padding-left: 48px;
+            overflow: hidden;
+        }
+        .film-hole {
+            min-width: 22px;
+            height: 22px;
+            border-radius: 4px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.12);
+        }
+
+        .cover-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 48px;
+        }
+        .cover-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #38bdf8;
+            margin-bottom: 14px;
+        }
+        .cover h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 62px;
+            font-weight: 700;
+            line-height: 1;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .cover-sub {
+            font-size: 17px;
+            color: #64748b;
+            margin-bottom: 36px;
+        }
+        .stat-row { display: flex; gap: 16px; flex-wrap: wrap; }
+        .stat-box {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 14px 22px;
+            text-align: center;
+        }
+        .stat-num {
+            font-family: 'Oswald', sans-serif;
+            font-size: 30px;
+            font-weight: 600;
+            color: #fff;
+        }
+        .stat-lbl {
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        /* Cover preview card */
+        .cover-preview {
+            flex-shrink: 0;
+            width: 300px;
+            height: 190px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1.5px solid rgba(14,165,233,0.3);
+            position: relative;
+            background: linear-gradient(135deg, #0c4a6e, #0ea5e9);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .cover-preview h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 38px;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 2px;
+        }
+        .cover-preview p { font-size: 10px; color: rgba(255,255,255,0.5); letter-spacing: 4px; text-transform: uppercase; }
+        .cover-preview hr { width: 60px; border: none; border-top: 1px solid rgba(255,255,255,0.25); }
+
+        /* ─── TIMELINE ─── */
+        .timeline-section {
+            background: #161b22;
+            border-top: 1px solid #21262d;
+            border-bottom: 1px solid #21262d;
+            padding: 22px 48px;
+        }
+        .tl-inner { max-width: 1100px; margin: 0 auto; }
+        .tl-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #4b5563;
+            margin-bottom: 10px;
+        }
+        .tl-bar {
+            display: flex;
+            height: 42px;
+            border-radius: 8px;
+            overflow: hidden;
+            gap: 2px;
+        }
+        .tl-seg {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.85);
+            cursor: default;
+            transition: filter .2s;
+        }
+        .tl-seg:hover { filter: brightness(1.2); }
+        .tl-times {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 6px;
+            font-size: 10px;
+            color: #374151;
+        }
+
+        /* ─── MAIN ─── */
+        .main { max-width: 1200px; margin: 0 auto; padding: 48px 48px 80px; }
+        .scenes-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+
+        /* ─── SCENE CARD ─── */
+        .scene-card {
+            background: #161b22;
+            border: 1px solid #21262d;
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform .25s, box-shadow .25s;
+        }
+        .scene-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+        }
+        .scene-card.full { grid-column: 1 / -1; }
+
+        /* ─── FRAME ─── */
+        .scene-frame {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+        .scene-card.full .scene-frame { height: 200px; }
+
+        /* Film perforations */
+        .scene-frame::before, .scene-frame::after {
+            content: '';
+            position: absolute;
+            left: 0; right: 0;
+            height: 20px;
+            z-index: 10;
+            background: repeating-linear-gradient(
+                90deg,
+                rgba(0,0,0,0.75) 0px, rgba(0,0,0,0.75) 12px,
+                transparent 12px, transparent 26px
+            );
+        }
+        .scene-frame::before { top: 0; }
+        .scene-frame::after  { bottom: 0; }
+
+        .frame-svg { position: absolute; inset: 20px 0; width: 100%; height: calc(100% - 40px); }
+
+        .badge-num {
+            position: absolute;
+            top: 28px; left: 14px;
+            background: rgba(0,0,0,0.65);
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 20px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            color: #fff;
+            padding: 3px 10px;
+            z-index: 20;
+            backdrop-filter: blur(4px);
+            letter-spacing: 1px;
+        }
+        .badge-time {
+            position: absolute;
+            top: 28px; right: 14px;
+            background: rgba(0,0,0,0.65);
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #fff;
+            padding: 3px 10px;
+            z-index: 20;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Frame backgrounds */
+        .f1  { background: linear-gradient(180deg, #0c1445 0%, #1e3a5f 50%, #1a4731 100%); }
+        .f2  { background: linear-gradient(180deg, #1a1a2e 0%, #7c4f0a 50%, #c97b0c 100%); }
+        .f3  { background: linear-gradient(180deg, #0f2027 0%, #203a43 50%, #2c5364 100%); }
+        .f4  { background: linear-gradient(180deg, #0f0c29 0%, #302b63 50%, #1a1a3e 100%); }
+        .f5  { background: linear-gradient(180deg, #042f2e 0%, #065f50 50%, #07a898 100%); }
+        .f6  { background: linear-gradient(180deg, #052e16 0%, #14532d 50%, #166534 100%); }
+        .f7  { background: linear-gradient(180deg, #4c0519 0%, #9f1239 60%, #e11d48 100%); }
+        .f8  { background: linear-gradient(180deg, #0f172a 0%, #1e3a8a 55%, #1d4ed8 100%); }
+        .f9  { background: linear-gradient(180deg, #431407 0%, #c2410c 55%, #f97316 100%); }
+        .f10 { background: linear-gradient(180deg, #082f49 0%, #0369a1 55%, #0ea5e9 100%); }
+
+        /* ─── CONTENT ─── */
+        .scene-content {
+            padding: 18px 22px 22px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .scene-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 21px;
+            font-weight: 600;
+            color: #f1f5f9;
+            letter-spacing: .5px;
+        }
+        .info-row { display: flex; flex-direction: column; gap: 8px; }
+        .scene-card.full .info-row { flex-direction: row; gap: 14px; }
+
+        .ibox {
+            border-radius: 9px;
+            padding: 10px 13px;
+            flex: 1;
+        }
+        .ibox-label {
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .ibox-text { font-size: 12.5px; line-height: 1.6; }
+
+        .ibox.vis  { background: rgba(59,130,246,.1);  border: 1px solid rgba(59,130,246,.2); }
+        .ibox.vis  .ibox-label { color: #60a5fa; }
+        .ibox.vis  .ibox-text  { color: #93c5fd; }
+
+        .ibox.aud  { background: rgba(139,92,246,.1);  border: 1px solid rgba(139,92,246,.2); }
+        .ibox.aud  .ibox-label { color: #a78bfa; }
+        .ibox.aud  .ibox-text  { color: #c4b5fd; }
+
+        .ibox.note { background: rgba(245,158,11,.1);  border: 1px solid rgba(245,158,11,.2); }
+        .ibox.note .ibox-label { color: #fbbf24; }
+        .ibox.note .ibox-text  { color: #fcd34d; }
+
+        /* ─── FOOTER ─── */
+        .footer {
+            margin-top: 56px;
+            padding-top: 28px;
+            border-top: 1px solid #1e293b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .footer-brand {
+            font-family: 'Oswald', sans-serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: #334155;
+            letter-spacing: 1px;
+        }
+        .footer-meta { font-size: 11px; color: #374151; }
+
+        @media (max-width: 800px) {
+            .scenes-grid { grid-template-columns: 1fr; }
+            .cover h1 { font-size: 38px; }
+            .cover-preview { display: none; }
+            .main { padding: 24px 16px 60px; }
+            .scene-card.full .info-row { flex-direction: column; }
+            .cover, .timeline-section { padding-left: 20px; padding-right: 20px; }
+            .filmstrip { margin: 0 -20px 32px; padding-left: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════ COVER ══════════════════════════════════ -->
+<header class="cover">
+    <div class="filmstrip">
+        <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+        <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+        <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+        <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+        <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+        <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+        <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+        <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+    </div>
+
+    <div class="cover-inner">
+        <div>
+            <div class="cover-label">Production Document · Visual Reference</div>
+            <h1>Extensya<br>Corporate Video</h1>
+            <p class="cover-sub">Visual Storyboard &amp; Production Guide</p>
+            <div class="stat-row">
+                <div class="stat-box"><div class="stat-num">10</div><div class="stat-lbl">Scenes</div></div>
+                <div class="stat-box"><div class="stat-num">03:49</div><div class="stat-lbl">Duration</div></div>
+                <div class="stat-box"><div class="stat-num">13+</div><div class="stat-lbl">Languages</div></div>
+                <div class="stat-box"><div class="stat-num">2024</div><div class="stat-lbl">Production</div></div>
+            </div>
+        </div>
+        <div class="cover-preview">
+            <h2>EXTENSYA</h2>
+            <hr>
+            <p>Corporate Video</p>
+            <p style="margin-top:4px;font-size:9px;opacity:.4;">2024</p>
+        </div>
+    </div>
+
+    <div class="filmstrip" style="margin-top:40px;margin-bottom:0;">
+        <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+        <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+        <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+        <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+        <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+        <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+        <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+        <div class="film-hole"></div><div class="film-hole"></div><div class="film-hole"></div>
+    </div>
+</header>
+
+<!-- ══════════════════════════════════ TIMELINE ══════════════════════════════════ -->
+<div class="timeline-section">
+    <div class="tl-inner">
+        <div class="tl-label">Scene Timeline — 03:49 Total Duration</div>
+        <div class="tl-bar">
+            <!-- proportional flex values = seconds per scene -->
+            <div class="tl-seg" style="flex:13;background:#1e40af;"          title="Scene 1 · 00:00–00:13">1</div>
+            <div class="tl-seg" style="flex:8; background:#b45309;"          title="Scene 2 · 00:14–00:21">2</div>
+            <div class="tl-seg" style="flex:17;background:#0369a1;"          title="Scene 3 · 00:22–00:38">3</div>
+            <div class="tl-seg" style="flex:20;background:#4c1d95;"          title="Scene 4 · 00:39–00:58">4</div>
+            <div class="tl-seg" style="flex:14;background:#134e4a;"          title="Scene 5 · 00:59–01:12">5</div>
+            <div class="tl-seg" style="flex:33;background:#14532d;"          title="Scene 6 · 01:13–01:45">6</div>
+            <div class="tl-seg" style="flex:22;background:#9f1239;"          title="Scene 7 · 01:46–02:07">7</div>
+            <div class="tl-seg" style="flex:41;background:#1e3a8a;"          title="Scene 8 · 02:08–02:48">8</div>
+            <div class="tl-seg" style="flex:36;background:#7c2d12;"          title="Scene 9 · 02:49–03:24">9</div>
+            <div class="tl-seg" style="flex:25;background:#0c4a6e;"          title="Scene 10 · 03:25–03:49">10</div>
+        </div>
+        <div class="tl-times">
+            <span>00:00</span><span>00:30</span><span>01:00</span><span>01:30</span>
+            <span>02:00</span><span>02:30</span><span>03:00</span><span>03:30</span><span>03:49</span>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════ SCENES ══════════════════════════════════ -->
+<main class="main">
+<div class="scenes-grid">
+
+    <!-- ── SCENE 1 ── -->
+    <article class="scene-card">
+        <div class="scene-frame f1">
+            <div class="badge-num">SCENE 01</div>
+            <div class="badge-time">00:00 – 00:13</div>
+            <svg class="frame-svg" viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+                <!-- ground -->
+                <rect x="0" y="148" width="400" height="32" fill="rgba(0,0,0,.4)"/>
+                <!-- building -->
+                <rect x="110" y="25" width="180" height="123" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
+                <!-- windows row 1 -->
+                <rect x="124" y="40" width="22" height="16" rx="2" fill="rgba(255,220,80,.4)"/>
+                <rect x="154" y="40" width="22" height="16" rx="2" fill="rgba(255,220,80,.3)"/>
+                <rect x="184" y="40" width="22" height="16" rx="2" fill="rgba(255,220,80,.5)"/>
+                <rect x="214" y="40" width="22" height="16" rx="2" fill="rgba(255,220,80,.25)"/>
+                <rect x="244" y="40" width="22" height="16" rx="2" fill="rgba(255,220,80,.4)"/>
+                <!-- windows row 2 -->
+                <rect x="124" y="65" width="22" height="16" rx="2" fill="rgba(255,220,80,.3)"/>
+                <rect x="154" y="65" width="22" height="16" rx="2" fill="rgba(255,220,80,.5)"/>
+                <rect x="184" y="65" width="22" height="16" rx="2" fill="rgba(255,220,80,.2)"/>
+                <rect x="214" y="65" width="22" height="16" rx="2" fill="rgba(255,220,80,.4)"/>
+                <rect x="244" y="65" width="22" height="16" rx="2" fill="rgba(255,220,80,.3)"/>
+                <!-- sign -->
+                <rect x="154" y="118" width="92" height="18" rx="3" fill="rgba(14,165,233,.65)"/>
+                <text x="200" y="131" text-anchor="middle" font-family="sans-serif" font-size="9" fill="white" font-weight="bold">EXTENSYA</text>
+                <!-- door -->
+                <rect x="179" y="118" width="42" height="30" fill="rgba(0,0,0,.55)"/>
+                <!-- male figure -->
+                <circle cx="78" cy="128" r="7" fill="rgba(255,215,170,.8)"/>
+                <rect x="74" y="135" width="8" height="13" rx="2" fill="rgba(100,140,220,.8)"/>
+                <line x1="74" y1="148" x2="71" y2="158" stroke="rgba(255,215,170,.7)" stroke-width="2"/>
+                <line x1="82" y1="148" x2="85" y2="158" stroke="rgba(255,215,170,.7)" stroke-width="2"/>
+                <!-- female figure -->
+                <circle cx="97" cy="128" r="7" fill="rgba(255,215,170,.8)"/>
+                <rect x="92" y="135" width="10" height="13" rx="2" fill="rgba(220,80,120,.7)"/>
+                <line x1="92" y1="148" x2="89" y2="158" stroke="rgba(255,215,170,.7)" stroke-width="2"/>
+                <line x1="102" y1="148" x2="105" y2="158" stroke="rgba(255,215,170,.7)" stroke-width="2"/>
+                <!-- tilt arrow -->
+                <path d="M358 30 L358 140" stroke="rgba(255,255,255,.25)" stroke-width="1.5" stroke-dasharray="5,4"/>
+                <polygon points="358,14 352,30 364,30" fill="rgba(255,255,255,.35)"/>
+                <text x="370" y="88" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,.3)" transform="rotate(90,370,88)">TILT UP</text>
+            </svg>
+        </div>
+        <div class="scene-content">
+            <div class="scene-title">01 — The Intro</div>
+            <div class="info-row">
+                <div class="ibox vis">
+                    <div class="ibox-label"><i class="fa-solid fa-video fa-xs"></i> Visuals</div>
+                    <div class="ibox-text">Exterior building tilting-up shot. Male and female employees walk through the Extensya facility gates.</div>
+                </div>
+                <div class="ibox aud">
+                    <div class="ibox-label"><i class="fa-solid fa-microphone-lines fa-xs"></i> Audio</div>
+                    <div class="ibox-text"><strong>VO:</strong> "Imagine the possibilities if you were not limited by manpower, geography, and time."</div>
+                </div>
+                <div class="ibox note">
+                    <div class="ibox-label"><i class="fa-solid fa-clapperboard fa-xs"></i> Notes</div>
+                    <div class="ibox-text">Upbeat corporate music begins. Focus on outdoor Extensya sign.</div>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- ── SCENE 2 ── -->
+    <article class="scene-card">
+        <div class="scene-frame f2">
+            <div class="badge-num">SCENE 02</div>
+            <div class="badge-time">00:14 – 00:21</div>
+            <svg class="frame-svg" viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+                <!-- sun -->
+                <circle cx="200" cy="55" r="38" fill="rgba(255,200,0,.18)"/>
+                <circle cx="200" cy="55" r="26" fill="rgba(255,210,30,.8)"/>
+                <!-- rays -->
+                <line x1="200" y1="5"  x2="200" y2="20" stroke="rgba(255,200,0,.6)" stroke-width="3"/>
+                <line x1="248" y1="20" x2="239" y2="29" stroke="rgba(255,200,0,.6)" stroke-width="3"/>
+                <line x1="265" y1="62" x2="248" y2="62" stroke="rgba(255,200,0,.6)" stroke-width="3"/>
+                <line x1="152" y1="20" x2="161" y2="29" stroke="rgba(255,200,0,.6)" stroke-width="3"/>
+                <line x1="135" y1="62" x2="152" y2="62" stroke="rgba(255,200,0,.6)" stroke-width="3"/>
+                <!-- skyline -->
+                <rect x="0"   y="95"  width="40"  height="85" fill="rgba(0,0,0,.6)"/>
+                <rect x="48"  y="75"  width="35"  height="105" fill="rgba(0,0,0,.6)"/>
+                <rect x="91"  y="88"  width="28"  height="92" fill="rgba(0,0,0,.6)"/>
+                <rect x="265" y="78"  width="38"  height="102" fill="rgba(0,0,0,.6)"/>
+                <rect x="310" y="62"  width="30"  height="118" fill="rgba(0,0,0,.6)"/>
+                <rect x="348" y="90"  width="52"  height="90" fill="rgba(0,0,0,.6)"/>
+                <!-- windows -->
+                <rect x="55"  y="85"  width="6" height="6" fill="rgba(255,220,80,.5)"/>
+                <rect x="65"  y="85"  width="6" height="6" fill="rgba(255,220,80,.4)"/>
+                <rect x="55"  y="97"  width="6" height="6" fill="rgba(255,220,80,.3)"/>
+                <rect x="65"  y="97"  width="6" height="6" fill="rgba(255,220,80,.5)"/>
+                <!-- ground -->
+                <rect x="0" y="150" width="400" height="30" fill="rgba(0,0,0,.45)"/>
+                <!-- handshake -->
+                <g transform="translate(145,95)">
+                    <path d="M20 30 Q30 18 42 24 L62 34 Q72 40 66 50 L46 44 Q34 50 24 44Z" fill="rgba(255,215,170,.85)" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
+                    <path d="M82 30 Q72 18 60 24 L40 34 Q30 40 36 50 L56 44 Q68 50 78 44Z" fill="rgba(255,200,160,.85)" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
+                    <path d="M22 28 Q26 18 30 21 L33 28" fill="rgba(255,215,170,.85)"/>
+                    <path d="M30 24 Q34 14 38 17 L41 24" fill="rgba(255,215,170,.85)"/>
+                    <path d="M80 28 Q76 18 72 21 L69 28" fill="rgba(255,200,160,.85)"/>
+                    <path d="M72 24 Q68 14 64 17 L61 24" fill="rgba(255,200,160,.85)"/>
+                </g>
+                <!-- glow -->
+                <circle cx="200" cy="110" r="80" fill="rgba(255,180,0,.05)"/>
+            </svg>
+        </div>
+        <div class="scene-content">
+            <div class="scene-title">02 — The Vision</div>
+            <div class="info-row">
+                <div class="ibox vis">
+                    <div class="ibox-label"><i class="fa-solid fa-video fa-xs"></i> Visuals</div>
+                    <div class="ibox-text">Close-up handshake in front of a brightly lit window, followed by a panoramic city skyline at sunrise.</div>
+                </div>
+                <div class="ibox aud">
+                    <div class="ibox-label"><i class="fa-solid fa-microphone-lines fa-xs"></i> Audio</div>
+                    <div class="ibox-text"><strong>VO:</strong> "Think of what you could accomplish, if you could pamper your customers with 24/7 support."</div>
+                </div>
+                <div class="ibox note">
+                    <div class="ibox-label"><i class="fa-solid fa-clapperboard fa-xs"></i> Notes</div>
+                    <div class="ibox-text">Smooth crossfade transitions. Shows business continuity and global reach.</div>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- ── SCENE 3 ── -->
+    <article class="scene-card">
+        <div class="scene-frame f3">
+            <div class="badge-num">SCENE 03</div>
+            <div class="badge-time">00:22 – 00:38</div>
+            <svg class="frame-svg" viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+                <!-- floor -->
+                <rect x="0" y="148" width="400" height="32" fill="rgba(0,0,0,.35)"/>
+                <!-- desk -->
+                <rect x="90" y="110" width="220" height="8" rx="2" fill="rgba(120,90,60,.7)"/>
+                <!-- monitor -->
+                <rect x="170" y="62" width="80" height="53" rx="3" fill="rgba(10,20,30,.9)" stroke="rgba(14,165,233,.3)" stroke-width="1.2"/>
+                <rect x="173" y="65" width="74" height="44" rx="2" fill="rgba(14,165,233,.15)"/>
+                <!-- screen lines -->
+                <rect x="178" y="71" width="32" height="3" rx="1" fill="rgba(255,255,255,.35)"/>
+                <rect x="178" y="78" width="55" height="2" rx="1" fill="rgba(255,255,255,.18)"/>
+                <rect x="178" y="84" width="44" height="2" rx="1" fill="rgba(255,255,255,.18)"/>
+                <rect x="178" y="90" width="50" height="2" rx="1" fill="rgba(255,255,255,.12)"/>
+                <!-- stand -->
+                <rect x="207" y="115" width="6" height="10" fill="rgba(80,80,100,.6)"/>
+                <!-- female agent -->
+                <circle cx="98" cy="84" r="15" fill="rgba(255,210,170,.9)"/>
+                <ellipse cx="98" cy="71" rx="15" ry="8" fill="rgba(60,40,20,.75)"/>
+                <!-- headset arc -->
+                <path d="M83 80 Q80 70 83 66 Q98 57 113 66 Q116 70 113 80" fill="none" stroke="rgba(80,80,80,.9)" stroke-width="3"/>
+                <circle cx="82" cy="81" r="4.5" fill="rgba(40,40,40,.9)"/>
+                <circle cx="114" cy="81" r="4.5" fill="rgba(40,40,40,.9)"/>
+                <!-- mic arm -->
+                <path d="M82 84 Q76 92 80 98" fill="none" stroke="rgba(80,80,80,.8)" stroke-width="2"/>
+                <circle cx="80" cy="99" r="3" fill="rgba(40,40,40,.9)"/>
+                <!-- body/shirt -->
+                <path d="M85 99 Q98 92 111 99 L114 130 L82 130Z" fill="rgba(14,165,233,.75)"/>
+                <!-- smile -->
+                <path d="M92 91 Q98 96 104 91" fill="none" stroke="rgba(120,60,60,.7)" stroke-width="2"/>
+                <!-- glass board -->
+                <rect x="280" y="42" width="90" height="76" rx="3" fill="rgba(200,230,255,.08)" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
+                <line x1="294" y1="64" x2="356" y2="64" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>
+                <line x1="294" y1="75" x2="350" y2="75" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/>
+                <line x1="294" y1="86" x2="345" y2="86" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
+                <!-- person at board -->
+                <circle cx="268" cy="72" r="9" fill="rgba(255,210,170,.8)"/>
+                <rect x="263" y="81" width="10" height="16" rx="2" fill="rgba(50,100,200,.7)"/>
+                <line x1="273" y1="86" x2="282" y2="76" stroke="rgba(255,210,170,.7)" stroke-width="3"/>
+            </svg>
+        </div>
+        <div class="scene-content">
+            <div class="scene-title">03 — Workspace</div>
+            <div class="info-row">
+                <div class="ibox vis">
+                    <div class="ibox-label"><i class="fa-solid fa-video fa-xs"></i> Visuals</div>
+                    <div class="ibox-text">Office shots: employee at glass board, another explaining, female agent putting on headset and smiling to camera.</div>
+                </div>
+                <div class="ibox aud">
+                    <div class="ibox-label"><i class="fa-solid fa-microphone-lines fa-xs"></i> Audio</div>
+                    <div class="ibox-text"><strong>Employee (Arabic):</strong> "Welcome to Extensya, how can I help you?"</div>
+                </div>
+                <div class="ibox note">
+                    <div class="ibox-label"><i class="fa-solid fa-clapperboard fa-xs"></i> Notes</div>
+                    <div class="ibox-text">Highlights workspace diversity — different attires, dynamic environment.</div>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- ── SCENE 4 ── -->
+    <article class="scene-card">
+        <div class="scene-frame f4">
+            <div class="badge-num">SCENE 04</div>
+            <div class="badge-time">00:39 – 00:58</div>
+            <svg class="frame-svg" viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+                <!-- glow -->
+                <circle cx="200" cy="90" r="110" fill="rgba(139,92,246,.06)"/>
+                <!-- main monitor -->
+                <rect x="145" y="22" width="120" height="90" rx="4" fill="rgba(8,6,24,.95)" stroke="rgba(139,92,246,.45)" stroke-width="1.5"/>
+                <rect x="148" y="25" width="114" height="80" rx="2" fill="rgba(12,10,28,1)"/>
+                <!-- code lines -->
+                <rect x="155" y="33" width="22" height="2.5" rx="1" fill="rgba(139,92,246,.9)"/>
+                <rect x="182" y="33" width="42" height="2.5" rx="1" fill="rgba(96,165,250,.7)"/>
+                <rect x="229" y="33" width="26" height="2.5" rx="1" fill="rgba(52,211,153,.65)"/>
+                <rect x="160" y="40" width="58" height="2.5" rx="1" fill="rgba(251,191,36,.65)"/>
+                <rect x="222" y="40" width="20" height="2.5" rx="1" fill="rgba(96,165,250,.5)"/>
+                <rect x="155" y="47" width="18" height="2.5" rx="1" fill="rgba(139,92,246,.7)"/>
+                <rect x="177" y="47" width="64" height="2.5" rx="1" fill="rgba(52,211,153,.6)"/>
+                <rect x="155" y="54" width="48" height="2.5" rx="1" fill="rgba(251,191,36,.6)"/>
+                <rect x="208" y="54" width="32" height="2.5" rx="1" fill="rgba(96,165,250,.5)"/>
+                <rect x="160" y="61" width="38" height="2.5" rx="1" fill="rgba(139,92,246,.6)"/>
+                <rect x="202" y="61" width="52" height="2.5" rx="1" fill="rgba(52,211,153,.65)"/>
+                <rect x="155" y="68" width="28" height="2.5" rx="1" fill="rgba(251,191,36,.75)"/>
+                <rect x="187" y="68" width="38" height="2.5" rx="1" fill="rgba(139,92,246,.65)"/>
+                <rect x="160" y="75" width="54" height="2.5" rx="1" fill="rgba(96,165,250,.6)"/>
+                <rect x="218" y="75" width="22" height="2.5" rx="1" fill="rgba(52,211,153,.45)"/>
+                <!-- cursor -->
+                <rect x="155" y="83" width="2" height="9" fill="rgba(255,255,255,.85)"/>
+                <!-- stand + keyboard -->
+                <rect x="202" y="112" width="6" height="12" fill="rgba(60,55,90,.8)"/>
+                <rect x="188" y="124" width="34" height="4" rx="2" fill="rgba(60,55,90,.8)"/>
+                <rect x="155" y="130" width="100" height="20" rx="3" fill="rgba(20,18,42,.9)" stroke="rgba(139,92,246,.2)" stroke-width="1"/>
+                <!-- keys -->
+                <rect x="161" y="133" width="5" height="4" rx="1" fill="rgba(139,92,246,.35)"/>
+                <rect x="169" y="133" width="5" height="4" rx="1" fill="rgba(139,92,246,.35)"/>
+                <rect x="177" y="133" width="5" height="4" rx="1" fill="rgba(139,92,246,.35)"/>
+                <rect x="185" y="133" width="5" height="4" rx="1" fill="rgba(139,92,246,.35)"/>
+                <rect x="193" y="133" width="5" height="4" rx="1" fill="rgba(139,92,246,.35)"/>
+                <rect x="201" y="133" width="5" height="4" rx="1" fill="rgba(139,92,246,.35)"/>
+                <rect x="209" y="133" width="5" height="4" rx="1" fill="rgba(139,92,246,.35)"/>
+                <rect x="217" y="133" width="5" height="4" rx="1" fill="rgba(139,92,246,.35)"/>
+                <rect x="225" y="133" width="5" height="4" rx="1" fill="rgba(139,92,246,.35)"/>
+                <rect x="164" y="140" width="5" height="4" rx="1" fill="rgba(139,92,246,.2)"/>
+                <rect x="172" y="140" width="5" height="4" rx="1" fill="rgba(139,92,246,.2)"/>
+                <rect x="180" y="140" width="5" height="4" rx="1" fill="rgba(139,92,246,.2)"/>
+                <rect x="188" y="140" width="32" height="4" rx="1" fill="rgba(139,92,246,.2)"/>
+                <rect x="224" y="140" width="5" height="4" rx="1" fill="rgba(139,92,246,.2)"/>
+                <!-- mouse -->
+                <rect x="265" y="128" width="26" height="20" rx="9" fill="rgba(20,18,42,.9)" stroke="rgba(139,92,246,.3)" stroke-width="1"/>
+                <line x1="278" y1="128" x2="278" y2="144" stroke="rgba(139,92,246,.3)" stroke-width="1"/>
+                <!-- meeting group left -->
+                <circle cx="42" cy="98" r="11" fill="rgba(255,210,170,.75)"/>
+                <rect x="37" y="109" width="10" height="14" rx="2" fill="rgba(50,80,200,.65)"/>
+                <circle cx="68" cy="92" r="11" fill="rgba(220,185,145,.75)"/>
+                <rect x="63" y="103" width="10" height="14" rx="2" fill="rgba(180,50,50,.65)"/>
+                <!-- table -->
+                <ellipse cx="55" cy="132" rx="52" ry="14" fill="rgba(90,70,45,.45)" stroke="rgba(130,100,65,.3)" stroke-width="1"/>
+                <!-- mini presentation screen -->
+                <rect x="12" y="28" width="68" height="48" rx="3" fill="rgba(20,30,50,.85)" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+                <text x="46" y="52" text-anchor="middle" font-family="sans-serif" font-size="5.5" fill="rgba(255,255,255,.45)">OUR JOURNEY</text>
+                <line x1="18" y1="62" x2="74" y2="62" stroke="rgba(14,165,233,.4)" stroke-width="1"/>
+                <circle cx="22" cy="62" r="2.5" fill="rgba(14,165,233,.7)"/>
+                <circle cx="36" cy="59" r="2.5" fill="rgba(14,165,233,.7)"/>
+                <circle cx="51" cy="56" r="2.5" fill="rgba(14,165,233,.7)"/>
+                <circle cx="66" cy="53" r="2.5" fill="rgba(14,165,233,.7)"/>
+            </svg>
+        </div>
+        <div class="scene-content">
+            <div class="scene-title">04 — Technology</div>
+            <div class="info-row">
+                <div class="ibox vis">
+                    <div class="ibox-label"><i class="fa-solid fa-video fa-xs"></i> Visuals</div>
+                    <div class="ibox-text">Close-ups of mouse and keyboard. Management meeting with "Our Journey" timeline on screen. Programmers coding.</div>
+                </div>
+                <div class="ibox aud">
+                    <div class="ibox-label"><i class="fa-solid fa-microphone-lines fa-xs"></i> Audio</div>
+                    <div class="ibox-text"><strong>VO:</strong> Measuring customer satisfaction and harnessing current technologies to access real-time business metrics.</div>
+                </div>
+                <div class="ibox note">
+                    <div class="ibox-label"><i class="fa-solid fa-clapperboard fa-xs"></i> Notes</div>
+                    <div class="ibox-text">Presentation screen shows "Our Journey" timeline graphic.</div>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- ── SCENE 5 ── -->
+    <article class="scene-card">
+        <div class="scene-frame f5">
+            <div class="badge-num">SCENE 05</div>
+            <div class="badge-time">00:59 – 01:12</div>
+            <svg class="frame-svg" viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+                <!-- phone -->
+                <rect x="250" y="18" width="80" height="140" rx="10" fill="rgba(6,15,22,.92)" stroke="rgba(7,178,162,.4)" stroke-width="1.5"/>
+                <rect x="254" y="28" width="72" height="120" rx="5" fill="rgba(10,24,32,1)"/>
+                <circle cx="290" cy="22" r="3" fill="rgba(40,40,50,.8)"/>
+                <!-- chat bubbles phone -->
+                <rect x="256" y="36" width="52" height="18" rx="8" fill="rgba(7,178,162,.65)"/>
+                <text x="282" y="48" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="white">مرحباً، كيف أساعدك؟</text>
+                <rect x="272" y="60" width="50" height="14" rx="6" fill="rgba(255,255,255,.12)"/>
+                <text x="297" y="70" text-anchor="middle" font-family="sans-serif" font-size="5.5" fill="rgba(255,255,255,.65)">لدي سؤال...</text>
+                <rect x="256" y="80" width="54" height="18" rx="8" fill="rgba(7,178,162,.55)"/>
+                <text x="283" y="92" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="white">بكل سرور!</text>
+                <!-- typing dots -->
+                <rect x="256" y="104" width="32" height="14" rx="7" fill="rgba(7,178,162,.3)"/>
+                <circle cx="265" cy="111" r="2" fill="rgba(255,255,255,.65)"/>
+                <circle cx="272" cy="111" r="2" fill="rgba(255,255,255,.65)"/>
+                <circle cx="279" cy="111" r="2" fill="rgba(255,255,255,.65)"/>
+                <!-- send bar -->
+                <rect x="255" y="125" width="70" height="14" rx="4" fill="rgba(7,178,162,.2)"/>
+                <!-- monitor -->
+                <rect x="52" y="18" width="150" height="108" rx="5" fill="rgba(6,15,22,.92)" stroke="rgba(7,178,162,.3)" stroke-width="1.5"/>
+                <rect x="56" y="22" width="142" height="96" rx="3" fill="rgba(10,24,32,1)"/>
+                <!-- sidebar -->
+                <rect x="56" y="22" width="52" height="96" fill="rgba(4,12,18,.85)"/>
+                <rect x="62" y="32" width="38" height="3" rx="1" fill="rgba(7,178,162,.4)"/>
+                <rect x="62" y="40" width="32" height="3" rx="1" fill="rgba(255,255,255,.12)"/>
+                <rect x="62" y="48" width="36" height="3" rx="1" fill="rgba(255,255,255,.12)"/>
+                <rect x="62" y="56" width="30" height="3" rx="1" fill="rgba(7,178,162,.45)"/>
+                <!-- chat area -->
+                <rect x="113" y="30" width="72" height="16" rx="7" fill="rgba(7,178,162,.55)"/>
+                <text x="149" y="42" text-anchor="middle" font-family="sans-serif" font-size="6" fill="white">مرحباً بكم</text>
+                <rect x="122" y="52" width="68" height="12" rx="5" fill="rgba(255,255,255,.1)"/>
+                <rect x="113" y="70" width="58" height="12" rx="5" fill="rgba(7,178,162,.45)"/>
+                <rect x="120" y="88" width="64" height="12" rx="5" fill="rgba(255,255,255,.1)"/>
+                <!-- stand -->
+                <rect x="124" y="126" width="6" height="12" fill="rgba(40,40,50,.8)"/>
+                <rect x="110" y="138" width="34" height="5" rx="2" fill="rgba(40,40,50,.8)"/>
+                <!-- badge -->
+                <rect x="55" y="142" width="100" height="18" rx="9" fill="rgba(7,178,162,.25)" stroke="rgba(7,178,162,.5)" stroke-width="1"/>
+                <text x="105" y="154" text-anchor="middle" font-family="sans-serif" font-size="7" fill="rgba(7,178,162,1)" font-weight="bold">⚡ Instant Response</text>
+            </svg>
+        </div>
+        <div class="scene-content">
+            <div class="scene-title">05 — Digital Reach</div>
+            <div class="info-row">
+                <div class="ibox vis">
+                    <div class="ibox-label"><i class="fa-solid fa-video fa-xs"></i> Visuals</div>
+                    <div class="ibox-text">Screens and smartphones showing chatbot interfaces in Arabic — e.g., a live chat with a solidarity company.</div>
+                </div>
+                <div class="ibox aud">
+                    <div class="ibox-label"><i class="fa-solid fa-microphone-lines fa-xs"></i> Audio</div>
+                    <div class="ibox-text"><strong>VO:</strong> "Imagine us being the extension of your business."</div>
+                </div>
+                <div class="ibox note">
+                    <div class="ibox-label"><i class="fa-solid fa-clapperboard fa-xs"></i> Notes</div>
+                    <div class="ibox-text">Focus on rapid response times and technical support via text.</div>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- ── SCENE 6 ── -->
+    <article class="scene-card">
+        <div class="scene-frame f6">
+            <div class="badge-num">SCENE 06</div>
+            <div class="badge-time">01:13 – 01:45</div>
+            <svg class="frame-svg" viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+                <!-- map glow -->
+                <circle cx="185" cy="95" r="105" fill="rgba(52,211,153,.05)"/>
+                <!-- ME map outline -->
+                <path d="M75 55 L100 42 L135 48 L150 36 L170 42 L182 58 L200 52 L215 62 L238 57 L255 68 L265 84 L260 102 L244 114 L222 118 L202 128 L178 132 L158 120 L138 125 L116 114 L96 104 L80 90 L72 74 Z"
+                    fill="rgba(52,211,153,.14)" stroke="rgba(52,211,153,.45)" stroke-width="1.8"/>
+                <!-- dashed borders -->
+                <path d="M135 48 L145 74 L165 84" fill="none" stroke="rgba(52,211,153,.2)" stroke-width=".8" stroke-dasharray="3,3"/>
+                <path d="M182 58 L196 80 L208 96" fill="none" stroke="rgba(52,211,153,.2)" stroke-width=".8" stroke-dasharray="3,3"/>
+                <!-- connection lines from Amman HQ -->
+                <line x1="202" y1="88" x2="140" y2="64" stroke="rgba(52,211,153,.45)" stroke-width="1.2" stroke-dasharray="5,4"/>
+                <line x1="202" y1="88" x2="168" y2="58" stroke="rgba(52,211,153,.45)" stroke-width="1.2" stroke-dasharray="5,4"/>
+                <line x1="202" y1="88" x2="245" y2="74" stroke="rgba(52,211,153,.45)" stroke-width="1.2" stroke-dasharray="5,4"/>
+                <line x1="202" y1="88" x2="188" y2="112" stroke="rgba(52,211,153,.45)" stroke-width="1.2" stroke-dasharray="5,4"/>
+                <line x1="202" y1="88" x2="157" y2="100" stroke="rgba(52,211,153,.45)" stroke-width="1.2" stroke-dasharray="5,4"/>
+                <!-- Amman HQ pin -->
+                <circle cx="202" cy="88" r="9" fill="rgba(52,211,153,.25)" stroke="rgba(52,211,153,.9)" stroke-width="2"/>
+                <circle cx="202" cy="88" r="3.5" fill="rgba(52,211,153,1)"/>
+                <text x="202" y="77" text-anchor="middle" font-family="sans-serif" font-size="6.5" fill="rgba(52,211,153,1)" font-weight="bold">Amman ★</text>
+                <!-- other pins -->
+                <circle cx="157" cy="100" r="5.5" fill="rgba(14,165,233,.3)" stroke="rgba(14,165,233,.8)" stroke-width="1.5"/>
+                <circle cx="157" cy="100" r="2.5" fill="rgba(14,165,233,.95)"/>
+                <text x="152" y="113" text-anchor="middle" font-family="sans-serif" font-size="5.5" fill="rgba(14,165,233,.9)">Jeddah</text>
+                <circle cx="188" cy="112" r="5.5" fill="rgba(14,165,233,.3)" stroke="rgba(14,165,233,.8)" stroke-width="1.5"/>
+                <circle cx="188" cy="112" r="2.5" fill="rgba(14,165,233,.95)"/>
+                <text x="192" y="124" text-anchor="middle" font-family="sans-serif" font-size="5.5" fill="rgba(14,165,233,.9)">Riyadh</text>
+                <circle cx="245" cy="74" r="5.5" fill="rgba(251,191,36,.3)" stroke="rgba(251,191,36,.8)" stroke-width="1.5"/>
+                <circle cx="245" cy="74" r="2.5" fill="rgba(251,191,36,.95)"/>
+                <text x="255" y="70" text-anchor="middle" font-family="sans-serif" font-size="5.5" fill="rgba(251,191,36,.9)">Dubai</text>
+                <circle cx="168" cy="58" r="5.5" fill="rgba(251,191,36,.3)" stroke="rgba(251,191,36,.8)" stroke-width="1.5"/>
+                <circle cx="168" cy="58" r="2.5" fill="rgba(251,191,36,.95)"/>
+                <text x="162" y="50" text-anchor="middle" font-family="sans-serif" font-size="5.5" fill="rgba(251,191,36,.9)">Erbil</text>
+                <circle cx="140" cy="64" r="5.5" fill="rgba(14,165,233,.3)" stroke="rgba(14,165,233,.8)" stroke-width="1.5"/>
+                <circle cx="140" cy="64" r="2.5" fill="rgba(14,165,233,.95)"/>
+                <!-- stat badges right side -->
+                <rect x="300" y="28" width="88" height="26" rx="6" fill="rgba(0,0,0,.45)" stroke="rgba(52,211,153,.45)" stroke-width="1"/>
+                <text x="344" y="39" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="rgba(52,211,153,.95)" font-weight="bold">8+ Delivery Centers</text>
+                <text x="344" y="50" text-anchor="middle" font-family="sans-serif" font-size="6" fill="rgba(255,255,255,.4)">across the region</text>
+                <rect x="300" y="60" width="88" height="26" rx="6" fill="rgba(0,0,0,.45)" stroke="rgba(14,165,233,.45)" stroke-width="1"/>
+                <text x="344" y="71" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="rgba(14,165,233,.95)" font-weight="bold">11+ Countries</text>
+                <text x="344" y="82" text-anchor="middle" font-family="sans-serif" font-size="6" fill="rgba(255,255,255,.4)">served globally</text>
+                <rect x="300" y="92" width="88" height="26" rx="6" fill="rgba(0,0,0,.45)" stroke="rgba(251,191,36,.45)" stroke-width="1"/>
+                <text x="344" y="103" text-anchor="middle" font-family="sans-serif" font-size="7.5" fill="rgba(251,191,36,.95)" font-weight="bold">ISO Certified</text>
+                <text x="344" y="114" text-anchor="middle" font-family="sans-serif" font-size="6" fill="rgba(255,255,255,.4)">quality assured</text>
+            </svg>
+        </div>
+        <div class="scene-content">
+            <div class="scene-title">06 — Expansion</div>
+            <div class="info-row">
+                <div class="ibox vis">
+                    <div class="ibox-label"><i class="fa-solid fa-video fa-xs"></i> Visuals</div>
+                    <div class="ibox-text">Exterior shots → animated Middle East map with branch highlights. Aerial footage of Jeddah, Riyadh, Dubai, Erbil, Amman.</div>
+                </div>
+                <div class="ibox aud">
+                    <div class="ibox-label"><i class="fa-solid fa-microphone-lines fa-xs"></i> Audio</div>
+                    <div class="ibox-text"><strong>VO:</strong> ISO-certified company. 8+ delivery centers. Operating in 11+ additional countries.</div>
+                </div>
+                <div class="ibox note">
+                    <div class="ibox-label"><i class="fa-solid fa-clapperboard fa-xs"></i> Notes</div>
+                    <div class="ibox-text">City names appear as clean, stylish on-screen text overlays.</div>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- ── SCENE 7 ── -->
+    <article class="scene-card">
+        <div class="scene-frame f7">
+            <div class="badge-num">SCENE 07</div>
+            <div class="badge-time">01:46 – 02:07</div>
+            <svg class="frame-svg" viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+                <!-- green-screen hint -->
+                <rect x="152" y="28" width="96" height="110" rx="5" fill="rgba(0,200,100,.1)" stroke="rgba(0,200,100,.28)" stroke-width="1" stroke-dasharray="5,4"/>
+                <!-- centre speaker -->
+                <circle cx="200" cy="68" r="15" fill="rgba(255,215,170,.9)"/>
+                <path d="M183 94 Q200 84 217 94 L220 125 L180 125Z" fill="rgba(180,40,40,.8)"/>
+                <!-- mic -->
+                <rect x="219" y="90" width="6" height="15" rx="3" fill="rgba(40,40,40,.85)"/>
+                <rect x="216" y="83" width="12" height="13" rx="6" fill="rgba(65,65,65,.85)"/>
+                <!-- bubble: Arabic -->
+                <path d="M228 40 Q280 34 286 60 Q292 80 268 84 L235 87 L242 70 Q218 72 218 54 Q218 34 228 40Z"
+                    fill="rgba(255,255,255,.14)" stroke="rgba(255,255,255,.28)" stroke-width="1"/>
+                <text x="253" y="58" text-anchor="middle" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,.95)">مرحباً</text>
+                <text x="253" y="70" text-anchor="middle" font-family="sans-serif" font-size="6" fill="rgba(255,200,200,.7)">Arabic</text>
+                <!-- bubble: Spanish -->
+                <path d="M78 38 Q46 32 42 56 Q38 78 66 80 L92 83 L86 67 Q112 70 112 52 Q112 32 78 38Z"
+                    fill="rgba(255,255,255,.12)" stroke="rgba(255,200,50,.38)" stroke-width="1"/>
+                <text x="78" y="56" text-anchor="middle" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,.95)">Hola</text>
+                <text x="78" y="68" text-anchor="middle" font-family="sans-serif" font-size="6" fill="rgba(255,200,50,.75)">Spanish</text>
+                <!-- bubble: French -->
+                <rect x="26" y="100" width="74" height="30" rx="8" fill="rgba(255,255,255,.1)" stroke="rgba(100,150,255,.38)" stroke-width="1"/>
+                <path d="M52 130 L47 148 L64 130Z" fill="rgba(255,255,255,.1)"/>
+                <text x="63" y="118" text-anchor="middle" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,.95)">Bonjour</text>
+                <text x="63" y="128" text-anchor="middle" font-family="sans-serif" font-size="6" fill="rgba(100,150,255,.75)">French</text>
+                <!-- bubble: English -->
+                <rect x="300" y="100" width="72" height="30" rx="8" fill="rgba(255,255,255,.1)" stroke="rgba(100,210,255,.38)" stroke-width="1"/>
+                <path d="M348 130 L343 148 L360 130Z" fill="rgba(255,255,255,.1)"/>
+                <text x="336" y="118" text-anchor="middle" font-family="sans-serif" font-size="8" fill="rgba(255,255,255,.95)">Hello!</text>
+                <text x="336" y="128" text-anchor="middle" font-family="sans-serif" font-size="6" fill="rgba(100,210,255,.75)">English</text>
+                <!-- bubble: Chinese -->
+                <path d="M312 40 Q344 34 350 56 Q356 78 328 80 L300 83 L308 66 Q283 68 283 50 Q283 30 312 40Z"
+                    fill="rgba(255,255,255,.1)" stroke="rgba(255,150,50,.38)" stroke-width="1"/>
+                <text x="316" y="58" text-anchor="middle" font-family="sans-serif" font-size="10" fill="rgba(255,255,255,.95)">你好</text>
+                <text x="316" y="72" text-anchor="middle" font-family="sans-serif" font-size="6" fill="rgba(255,150,50,.75)">Chinese</text>
+                <!-- count badge -->
+                <rect x="160" y="142" width="80" height="18" rx="9" fill="rgba(0,0,0,.5)" stroke="rgba(255,100,100,.5)" stroke-width="1"/>
+                <text x="200" y="154" text-anchor="middle" font-family="sans-serif" font-size="7" fill="rgba(255,180,180,.95)" font-weight="bold">13+ Languages</text>
+            </svg>
+        </div>
+        <div class="scene-content">
+            <div class="scene-title">07 — Multilingual</div>
+            <div class="info-row">
+                <div class="ibox vis">
+                    <div class="ibox-label"><i class="fa-solid fa-video fa-xs"></i> Visuals</div>
+                    <div class="ibox-text">Fast montage of employees greeting in multiple languages. Green-screen wipes to office backgrounds between cuts.</div>
+                </div>
+                <div class="ibox aud">
+                    <div class="ibox-label"><i class="fa-solid fa-microphone-lines fa-xs"></i> Audio</div>
+                    <div class="ibox-text"><strong>Employees:</strong> Arabic · Spanish · Italian · English · Turkish · French · German · Chinese</div>
+                </div>
+                <div class="ibox note">
+                    <div class="ibox-label"><i class="fa-solid fa-clapperboard fa-xs"></i> Notes</div>
+                    <div class="ibox-text">Language name appears as lower-third text below each speaker.</div>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- ── SCENE 8 ── -->
+    <article class="scene-card">
+        <div class="scene-frame f8">
+            <div class="badge-num">SCENE 08</div>
+            <div class="badge-time">02:08 – 02:48</div>
+            <svg class="frame-svg" viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+                <!-- studio light -->
+                <ellipse cx="200" cy="0" rx="90" ry="55" fill="rgba(100,150,255,.1)"/>
+                <!-- backdrop -->
+                <rect x="80" y="28" width="240" height="112" rx="4" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+                <text x="200" y="62" text-anchor="middle" font-family="sans-serif" font-size="11" fill="rgba(14,165,233,.28)" font-weight="bold" letter-spacing="2">EXTENSYA</text>
+                <!-- CEO suit -->
+                <path d="M165 106 Q200 94 235 106 L240 152 L160 152Z" fill="rgba(15,24,52,.92)"/>
+                <!-- shirt + tie -->
+                <path d="M193 106 L200 94 L207 106 L204 128 L200 134 L196 128Z" fill="rgba(255,255,255,.14)"/>
+                <path d="M200 115 L198 130 L200 138 L202 130Z" fill="rgba(180,40,40,.65)"/>
+                <!-- lapels -->
+                <path d="M193 106 Q183 112 178 122 L190 122Z" fill="rgba(255,255,255,.07)"/>
+                <path d="M207 106 Q217 112 222 122 L210 122Z" fill="rgba(255,255,255,.07)"/>
+                <!-- head -->
+                <circle cx="200" cy="78" r="19" fill="rgba(195,160,130,.9)"/>
+                <!-- hair -->
+                <ellipse cx="200" cy="63" rx="19" ry="9" fill="rgba(55,38,18,.72)"/>
+                <!-- eyes -->
+                <ellipse cx="193" cy="77" rx="3" ry="2.2" fill="rgba(40,25,8,.85)"/>
+                <ellipse cx="207" cy="77" rx="3" ry="2.2" fill="rgba(40,25,8,.85)"/>
+                <!-- speaking mouth -->
+                <path d="M193 87 Q200 92 207 87" fill="none" stroke="rgba(80,40,20,.65)" stroke-width="1.8"/>
+                <!-- REC indicator -->
+                <circle cx="352" cy="38" r="9" fill="rgba(200,0,0,.18)" stroke="rgba(255,0,0,.65)" stroke-width="1.5"/>
+                <circle cx="352" cy="38" r="4" fill="rgba(255,0,0,.85)"/>
+                <text x="370" y="42" font-family="sans-serif" font-size="7.5" fill="rgba(255,100,100,.85)" font-weight="bold">REC</text>
+                <!-- name plate -->
+                <rect x="120" y="148" width="160" height="16" rx="4" fill="rgba(14,165,233,.32)" stroke="rgba(14,165,233,.5)" stroke-width="1"/>
+                <text x="200" y="159" text-anchor="middle" font-family="sans-serif" font-size="5.8" fill="rgba(255,255,255,.92)" font-weight="bold">Mr. Sulayman Ellayan — CEO</text>
+                <!-- b-roll panels -->
+                <rect x="308" y="58" width="76" height="52" rx="4" fill="rgba(0,0,0,.45)" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+                <text x="346" y="106" text-anchor="middle" font-family="sans-serif" font-size="5.5" fill="rgba(255,255,255,.28)">B-ROLL</text>
+                <circle cx="323" cy="76" r="6" fill="rgba(255,210,170,.5)"/>
+                <rect x="317" y="82" width="12" height="10" rx="2" fill="rgba(14,165,233,.45)"/>
+                <rect x="334" y="67" width="44" height="2.5" rx="1" fill="rgba(255,255,255,.2)"/>
+                <rect x="334" y="74" width="38" height="2.5" rx="1" fill="rgba(255,255,255,.14)"/>
+                <rect x="334" y="81" width="42" height="2.5" rx="1" fill="rgba(255,255,255,.14)"/>
+                <rect x="16" y="58" width="76" height="52" rx="4" fill="rgba(0,0,0,.45)" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+                <text x="54" y="106" text-anchor="middle" font-family="sans-serif" font-size="5.5" fill="rgba(255,255,255,.28)">B-ROLL</text>
+                <circle cx="31" cy="76" r="6" fill="rgba(255,210,170,.5)"/>
+                <rect x="25" y="82" width="12" height="10" rx="2" fill="rgba(180,50,50,.45)"/>
+                <rect x="42" y="67" width="44" height="2.5" rx="1" fill="rgba(255,255,255,.2)"/>
+                <rect x="42" y="74" width="38" height="2.5" rx="1" fill="rgba(255,255,255,.14)"/>
+            </svg>
+        </div>
+        <div class="scene-content">
+            <div class="scene-title">08 — CEO Message</div>
+            <div class="info-row">
+                <div class="ibox vis">
+                    <div class="ibox-label"><i class="fa-solid fa-video fa-xs"></i> Visuals</div>
+                    <div class="ibox-text">Mr. Sulayman Ellayan speaks directly to camera, intercut with b-roll of employees on calls and analyzing data.</div>
+                </div>
+                <div class="ibox aud">
+                    <div class="ibox-label"><i class="fa-solid fa-microphone-lines fa-xs"></i> Audio</div>
+                    <div class="ibox-text"><strong>CEO:</strong> Extensya is the extension of clients' businesses — the biggest BPO provider in Jordan and the region.</div>
+                </div>
+                <div class="ibox note">
+                    <div class="ibox-label"><i class="fa-solid fa-clapperboard fa-xs"></i> Notes</div>
+                    <div class="ibox-text">Lower-third: "Mr. Sulayman Ellayan — Chief Executive Officer"</div>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- ── SCENE 9 ── -->
+    <article class="scene-card">
+        <div class="scene-frame f9">
+            <div class="badge-num">SCENE 09</div>
+            <div class="badge-time">02:49 – 03:24</div>
+            <svg class="frame-svg" viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+                <!-- glow -->
+                <circle cx="200" cy="90" r="120" fill="rgba(249,115,22,.05)"/>
+                <!-- certificate -->
+                <rect x="16" y="38" width="84" height="64" rx="5" fill="rgba(255,255,255,.1)" stroke="rgba(251,191,36,.5)" stroke-width="1.5"/>
+                <rect x="20" y="42" width="76" height="55" rx="3" fill="rgba(255,255,255,.04)"/>
+                <circle cx="58" cy="60" r="11" fill="rgba(251,191,36,.28)" stroke="rgba(251,191,36,.65)" stroke-width="1.2"/>
+                <text x="58" y="64" text-anchor="middle" font-family="sans-serif" font-size="10" fill="rgba(251,191,36,.95)">★</text>
+                <rect x="26" y="76" width="64" height="2.5" rx="1" fill="rgba(255,255,255,.3)"/>
+                <rect x="30" y="83" width="56" height="2.5" rx="1" fill="rgba(255,255,255,.2)"/>
+                <rect x="33" y="90" width="50" height="2.5" rx="1" fill="rgba(255,255,255,.15)"/>
+                <!-- ribbon -->
+                <path d="M48 102 L54 122 L58 112 L62 122 L68 102Z" fill="rgba(251,191,36,.42)"/>
+                <!-- person 1 -->
+                <circle cx="154" cy="72" r="13" fill="rgba(255,200,155,.9)"/>
+                <path d="M141 92 Q154 84 167 92 L170 135 L138 135Z" fill="rgba(50,100,200,.72)"/>
+                <!-- person 2: wheelchair -->
+                <circle cx="196" cy="76" r="12" fill="rgba(255,220,175,.9)"/>
+                <path d="M184 96 Q196 88 208 96 L210 115 L182 115Z" fill="rgba(170,50,50,.72)"/>
+                <!-- wheelchair -->
+                <circle cx="190" cy="132" r="11" fill="none" stroke="rgba(160,160,160,.75)" stroke-width="2.5"/>
+                <circle cx="207" cy="132" r="11" fill="none" stroke="rgba(160,160,160,.75)" stroke-width="2.5"/>
+                <rect x="182" y="113" width="30" height="5" rx="2" fill="rgba(160,160,160,.65)"/>
+                <rect x="185" y="113" width="3" height="20" rx="1.5" fill="rgba(140,140,140,.55)"/>
+                <rect x="206" y="113" width="3" height="20" rx="1.5" fill="rgba(140,140,140,.55)"/>
+                <!-- person 3: hijab -->
+                <circle cx="234" cy="70" r="13" fill="rgba(175,130,80,.9)"/>
+                <path d="M221 63 Q234 53 247 63 Q250 74 247 82 L221 82 Q218 74 221 63Z" fill="rgba(14,165,233,.65)"/>
+                <path d="M221 92 Q234 84 247 92 L250 135 L218 135Z" fill="rgba(14,165,233,.72)"/>
+                <!-- person 4 -->
+                <circle cx="270" cy="74" r="12" fill="rgba(195,148,98,.9)"/>
+                <path d="M258 93 Q270 85 282 93 L285 135 L255 135Z" fill="rgba(80,180,80,.72)"/>
+                <!-- training room -->
+                <rect x="308" y="32" width="82" height="98" rx="5" fill="rgba(0,0,0,.28)" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+                <text x="349" y="54" text-anchor="middle" font-family="sans-serif" font-size="7" fill="rgba(255,255,255,.3)">TRAINING</text>
+                <text x="349" y="64" text-anchor="middle" font-family="sans-serif" font-size="7" fill="rgba(255,255,255,.3)">CENTER</text>
+                <rect x="318" y="70" width="62" height="40" rx="2" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.14)" stroke-width="1"/>
+                <rect x="323" y="76" width="42" height="2" rx="1" fill="rgba(255,255,255,.2)"/>
+                <rect x="323" y="83" width="36" height="2" rx="1" fill="rgba(255,255,255,.15)"/>
+                <rect x="323" y="90" width="40" height="2" rx="1" fill="rgba(255,255,255,.15)"/>
+                <!-- badge -->
+                <rect x="140" y="148" width="120" height="18" rx="9" fill="rgba(0,0,0,.42)" stroke="rgba(249,115,22,.5)" stroke-width="1"/>
+                <text x="200" y="160" text-anchor="middle" font-family="sans-serif" font-size="7" fill="rgba(255,200,150,.95)" font-weight="bold">3,500+ Team Members</text>
+            </svg>
+        </div>
+        <div class="scene-content">
+            <div class="scene-title">09 — Diversity</div>
+            <div class="info-row">
+                <div class="ibox vis">
+                    <div class="ibox-label"><i class="fa-solid fa-video fa-xs"></i> Visuals</div>
+                    <div class="ibox-text">Appreciation certificates and awards. Training center footage. Diverse workforce including employee in wheelchair.</div>
+                </div>
+                <div class="ibox aud">
+                    <div class="ibox-label"><i class="fa-solid fa-microphone-lines fa-xs"></i> Audio</div>
+                    <div class="ibox-text"><strong>VO:</strong> Leading regional provider, investing in diverse talents to drive innovation and resilience.</div>
+                </div>
+                <div class="ibox note">
+                    <div class="ibox-label"><i class="fa-solid fa-clapperboard fa-xs"></i> Notes</div>
+                    <div class="ibox-text">Heavy focus on the human element and inclusive hiring practices.</div>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- ── SCENE 10 (FULL WIDTH) ── -->
+    <article class="scene-card full">
+        <div class="scene-frame f10">
+            <div class="badge-num">SCENE 10</div>
+            <div class="badge-time">03:25 – 03:49</div>
+            <svg class="frame-svg" viewBox="0 0 800 160" xmlns="http://www.w3.org/2000/svg">
+                <!-- left building -->
+                <rect x="10" y="15" width="195" height="115" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+                <rect x="20" y="26" width="18" height="14" rx="2" fill="rgba(255,220,60,.35)"/>
+                <rect x="44" y="26" width="18" height="14" rx="2" fill="rgba(255,220,60,.45)"/>
+                <rect x="68" y="26" width="18" height="14" rx="2" fill="rgba(255,220,60,.25)"/>
+                <rect x="92" y="26" width="18" height="14" rx="2" fill="rgba(255,220,60,.5)"/>
+                <rect x="116" y="26" width="18" height="14" rx="2" fill="rgba(255,220,60,.35)"/>
+                <rect x="140" y="26" width="18" height="14" rx="2" fill="rgba(255,220,60,.45)"/>
+                <rect x="164" y="26" width="18" height="14" rx="2" fill="rgba(255,220,60,.28)"/>
+                <rect x="20" y="48" width="18" height="14" rx="2" fill="rgba(255,220,60,.25)"/>
+                <rect x="44" y="48" width="18" height="14" rx="2" fill="rgba(255,220,60,.4)"/>
+                <rect x="68" y="48" width="18" height="14" rx="2" fill="rgba(255,220,60,.5)"/>
+                <rect x="92" y="48" width="18" height="14" rx="2" fill="rgba(255,220,60,.22)"/>
+                <rect x="116" y="48" width="18" height="14" rx="2" fill="rgba(255,220,60,.38)"/>
+                <rect x="140" y="48" width="18" height="14" rx="2" fill="rgba(255,220,60,.48)"/>
+                <rect x="164" y="48" width="18" height="14" rx="2" fill="rgba(255,220,60,.32)"/>
+                <rect x="0" y="130" width="220" height="30" fill="rgba(0,0,0,.38)"/>
+
+                <!-- LOGO CARD (centre) -->
+                <rect x="240" y="8" width="320" height="144" rx="10" fill="rgba(255,255,255,.97)" stroke="rgba(14,165,233,.28)" stroke-width="1.5"/>
+                <text x="400" y="62" text-anchor="middle" font-family="sans-serif" font-size="38" fill="#0c4a6e" font-weight="900" letter-spacing="2">EXTENSYA</text>
+                <rect x="295" y="70" width="210" height="2" rx="1" fill="rgba(14,165,233,.5)"/>
+                <text x="400" y="88" text-anchor="middle" font-family="sans-serif" font-size="8.5" fill="rgba(14,165,233,.65)" letter-spacing="5">YOUR BUSINESS EXTENSION</text>
+                <!-- stats row -->
+                <text x="305" y="112" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#0c4a6e" font-weight="800">15+</text>
+                <text x="305" y="126" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#64748b">Years</text>
+                <line x1="343" y1="102" x2="343" y2="128" stroke="rgba(14,165,233,.28)" stroke-width="1"/>
+                <text x="372" y="112" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#0c4a6e" font-weight="800">3,500+</text>
+                <text x="372" y="126" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#64748b">Team</text>
+                <line x1="410" y1="102" x2="410" y2="128" stroke="rgba(14,165,233,.28)" stroke-width="1"/>
+                <text x="435" y="112" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#0c4a6e" font-weight="800">8+</text>
+                <text x="435" y="126" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#64748b">Centers</text>
+                <line x1="462" y1="102" x2="462" y2="128" stroke="rgba(14,165,233,.28)" stroke-width="1"/>
+                <text x="490" y="112" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#0c4a6e" font-weight="800">13+</text>
+                <text x="490" y="126" text-anchor="middle" font-family="sans-serif" font-size="7" fill="#64748b">Languages</text>
+
+                <!-- right building -->
+                <rect x="595" y="15" width="195" height="115" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+                <rect x="605" y="26" width="18" height="14" rx="2" fill="rgba(255,220,60,.38)"/>
+                <rect x="629" y="26" width="18" height="14" rx="2" fill="rgba(255,220,60,.48)"/>
+                <rect x="653" y="26" width="18" height="14" rx="2" fill="rgba(255,220,60,.3)"/>
+                <rect x="677" y="26" width="18" height="14" rx="2" fill="rgba(255,220,60,.5)"/>
+                <rect x="701" y="26" width="18" height="14" rx="2" fill="rgba(255,220,60,.36)"/>
+                <rect x="725" y="26" width="18" height="14" rx="2" fill="rgba(255,220,60,.44)"/>
+                <rect x="749" y="26" width="18" height="14" rx="2" fill="rgba(255,220,60,.26)"/>
+                <rect x="605" y="48" width="18" height="14" rx="2" fill="rgba(255,220,60,.45)"/>
+                <rect x="629" y="48" width="18" height="14" rx="2" fill="rgba(255,220,60,.28)"/>
+                <rect x="653" y="48" width="18" height="14" rx="2" fill="rgba(255,220,60,.38)"/>
+                <rect x="677" y="48" width="18" height="14" rx="2" fill="rgba(255,220,60,.52)"/>
+                <rect x="580" y="130" width="220" height="30" fill="rgba(0,0,0,.38)"/>
+            </svg>
+        </div>
+        <div class="scene-content">
+            <div class="scene-title">10 — Outro</div>
+            <div class="info-row">
+                <div class="ibox vis">
+                    <div class="ibox-label"><i class="fa-solid fa-video fa-xs"></i> Visuals</div>
+                    <div class="ibox-text">Final exterior building shots, ending on a clean white screen with the company logo and animated statistics counting up.</div>
+                </div>
+                <div class="ibox aud">
+                    <div class="ibox-label"><i class="fa-solid fa-microphone-lines fa-xs"></i> Audio</div>
+                    <div class="ibox-text"><strong>VO:</strong> 15+ years of experience · 3,500+ team members · 8+ delivery centers · 13+ languages. Music fades out.</div>
+                </div>
+                <div class="ibox note">
+                    <div class="ibox-label"><i class="fa-solid fa-clapperboard fa-xs"></i> Notes</div>
+                    <div class="ibox-text">Animated Extensya logo outro. Stats count up on screen one by one.</div>
+                </div>
+            </div>
+        </div>
+    </article>
+
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    <div class="footer-brand">EXTENSYA</div>
+    <div class="footer-meta">Corporate Video Storyboard · Visual Production Guide · 2024</div>
+    <div class="footer-meta">10 Scenes · 03:49 Total Duration</div>
+</div>
+</main>
+
+</body>
+</html>
